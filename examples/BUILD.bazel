@@ -1,0 +1,25 @@
+load("@rules_shell//shell:sh_test.bzl", "sh_test")
+load("//beam:defs.bzl", "beam_pipeline_binary")
+
+beam_pipeline_binary(
+    name = "word_lengths",
+    main_class = "example.WordLengths",
+    srcs = ["WordLengths.java"],
+    deps = [
+        "@beam_fixture_maven//:junit_junit",
+        "@beam_fixture_maven//:org_apache_beam_beam_runners_direct_java",
+        "@beam_fixture_maven//:org_apache_beam_beam_sdks_java_core",
+        "@beam_fixture_maven//:org_hamcrest_hamcrest_all",
+    ],
+)
+
+sh_test(
+    name = "word_lengths_deploy_test",
+    srcs = ["word_lengths_deploy_test.sh"],
+    args = ["$(JAVA)", "$(location :word_lengths_deploy.jar)"],
+    data = [
+        ":word_lengths_deploy.jar",
+        "@bazel_tools//tools/jdk:current_java_runtime",
+    ],
+    toolchains = ["@bazel_tools//tools/jdk:current_java_runtime"],
+)

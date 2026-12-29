@@ -14,7 +14,7 @@ concurrency:
 
 jobs:
   rules:
-    uses: tomato-bazel/setup-tbzl/.github/workflows/rules-ci.yml@a9feb5556a6c5df2ae09a97f9322951eee4d5568  # v1 once setup-tbzl 27 is merged
+    uses: tomato-bazel/setup-tbzl/.github/workflows/rules-ci.yml@v1
 
   gate:
     name: rules gate
@@ -22,6 +22,6 @@ jobs:
     needs: [rules]
     runs-on: ubuntu-latest
     steps:
-      - uses: tomato-bazel/setup-tbzl/gate@a9feb5556a6c5df2ae09a97f9322951eee4d5568
+      - uses: tomato-bazel/setup-tbzl/gate@v1
         with:
           needs: ${{ toJSON(needs) }}

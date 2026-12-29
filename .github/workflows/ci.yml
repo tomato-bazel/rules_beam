@@ -4,16 +4,24 @@ on:
   push:
     branches: [main]
   pull_request:
-    branches: [main]
 
 permissions:
   contents: read
 
 concurrency:
-  group: ci-${{ github.workflow }}-${{ github.ref }}
-  cancel-in-progress: true
+  group: ci-${{ github.event_name }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
-  ci:
-    uses: fastverk/.github/.github/workflows/reusable-rules-ci.yml@main
-    secrets: inherit
+  rules:
+    uses: tomato-bazel/setup-tbzl/.github/workflows/rules-ci.yml@a9feb5556a6c5df2ae09a97f9322951eee4d5568  # v1 once setup-tbzl 27 is merged
+
+  gate:
+    name: rules gate
+    if: always()
+    needs: [rules]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: tomato-bazel/setup-tbzl/gate@a9feb5556a6c5df2ae09a97f9322951eee4d5568
+        with:
+          needs: ${{ toJSON(needs) }}

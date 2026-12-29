@@ -12,7 +12,10 @@ bzl_library(
     ],
 )
 
-bzl_library(name = "providers", srcs = ["providers.bzl"])
+bzl_library(
+    name = "providers",
+    srcs = ["providers.bzl"],
+)
 
 bzl_library(
     name = "pipeline",
@@ -20,4 +23,7 @@ bzl_library(
     deps = [":providers"],
 )
 
-bzl_library(name = "toolchains", srcs = ["toolchains.bzl"])
+bzl_library(
+    name = "toolchains",
+    srcs = ["toolchains.bzl"],
+)

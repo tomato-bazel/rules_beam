@@ -11,12 +11,12 @@ No public surface yet. See `CHANGELOG.md` for what has shipped.
 `.bazelrc`:
 
 ```
-common --registry=https://registry.fastverk.com/
+common --registry=https://registry.tbzl.dev/
 common --registry=https://bcr.bazel.build/
 ```
 
 `MODULE.bazel`:
 
 ```python
-bazel_dep(name = "rules_beam", version = "0.0.1")
+bazel_dep(name = "rules_beam", version = "0.0.2")
 ```

@@ -110,7 +110,7 @@ def beam_pipeline_binary(
         staged_name = "_{}_native".format(name)
         cmds = []
         outs = []
-        for i, bin in enumerate(native_binaries):
+        for bin in native_binaries:
             out = "{}/native/{}".format(staged_name, _basename(bin))
             outs.append(out)
             cmds.append("mkdir -p $(RULEDIR)/{}/native && cp $(location {}) $(RULEDIR)/{}".format(
